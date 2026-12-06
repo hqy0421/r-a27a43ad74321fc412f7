@@ -1,4 +1,4 @@
-const version = "foldtone-shell-v1";
+const version = "foldtone-shell-v2";
 const root = self.location.origin;
 const pages = [
   "/", "/index.html", "/styles.css", "/workshop.css", "/manifest.webmanifest", "/icon.svg",
@@ -8,12 +8,12 @@ const pages = [
   "/src/edit/bookmarks.mjs", "/src/edit/cuts.mjs", "/src/edit/selection.mjs",
   "/src/playback/cue-time.mjs", "/src/playback/monitor.mjs", "/src/playback/player.mjs",
   "/src/playback/timeline.mjs",
-  "/src/release/listening-sheet.mjs", "/src/release/read-wav.mjs", "/src/release/wav.mjs",
+  "/src/release/listening-sheet.mjs", "/src/release/read-wav.mjs", "/src/release/volumes.mjs", "/src/release/wav.mjs",
   "/src/workspace/bookmark-desk.mjs", "/src/workspace/copies-desk.mjs", "/src/workspace/cue-desk.mjs",
   "/src/workspace/drafts.mjs", "/src/workspace/levels-desk.mjs", "/src/workspace/library.mjs", "/src/workspace/main.mjs",
   "/src/workspace/monitor-desk.mjs", "/src/workspace/offline.mjs", "/src/workspace/release-desk.mjs",
   "/src/workspace/spectrum-desk.mjs", "/src/workspace/timeline-desk.mjs",
-  "/src/workspace/wav-desk.mjs", "/src/workspace/wave-desk.mjs", "/src/workspace/widgets.mjs",
+  "/src/workspace/volumes-desk.mjs", "/src/workspace/wav-desk.mjs", "/src/workspace/wave-desk.mjs", "/src/workspace/widgets.mjs",
 ];
 const assets = new Set(pages);
 

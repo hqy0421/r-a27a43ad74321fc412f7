@@ -17,6 +17,7 @@ import { releaseDesk } from './release-desk.mjs';
 import { spectrumDesk } from './spectrum-desk.mjs';
 import { timelineDesk } from './timeline-desk.mjs';
 import { waveDesk } from './wave-desk.mjs';
+import { volumesDesk } from './volumes-desk.mjs';
 import { wavDesk } from './wav-desk.mjs';
 
 const byId = id => document.getElementById(id);
@@ -277,6 +278,7 @@ const workbenches = {
   'tool-cues': () => cueDesk(desk, recording, currentDraft(), cutContext(), goToSelection),
   'tool-levels': () => levelsDesk(desk, recording, currentDraft(), stems),
   'tool-release': () => releaseDesk(desk, recording, currentDraft(), notebooks(), goToSelection),
+  'tool-volumes': () => volumesDesk(desk, recording, currentDraft(), stems),
   'tool-wave': () => waveDesk(desk, recording, currentDraft(), stems, cutContext(), goToSelection, (start, end, mode) => {
     listen([{ id: 'zoom-preview', start, end }], mode, mode === 'original' ? '内部原声' : '发布试听');
   }),
