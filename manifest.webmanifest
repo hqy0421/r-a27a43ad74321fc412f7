@@ -1,0 +1,13 @@
+{
+  "name": "Foldtone 口述录音剪辑",
+  "short_name": "Foldtone",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "background_color": "#f6f2ea",
+  "theme_color": "#f6f2ea",
+  "icons": [
+    {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

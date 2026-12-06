@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2ea">
+  <title>Foldtone · 口述录音剪辑</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/workshop.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script type="module" src="/src/workspace/main.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true">▥</span>Foldtone</a>
+      <label class="archive-select">录音 <select id="recording"></select></label>
+    </div>
+  </header>
+
+  <main>
+    <header class="intro">
+      <p class="eyebrow">口述历史 · 合成样本</p>
+      <h1 id="recording-title"></h1>
+      <p id="recording-description" class="subtext"></p>
+      <div class="offline-controls">
+        <span id="offline-status" role="status">准备剪辑…</span>
+        <button id="offline-update" type="button" hidden>保存并更新应用</button>
+      </div>
+    </header>
+
+    <aside id="error" role="alert" hidden>
+      <p id="error-text"></p>
+      <button id="reset" type="button" hidden>使用合成示例重新开始</button>
+    </aside>
+
+    <div id="editor">
+      <nav class="steps" aria-label="剪辑步骤">
+        <a href="#consent">授权</a><a href="#source">审片</a><a href="#edit">成片</a>
+      </nav>
+      <nav class="workshop-links" aria-label="审片工具">
+        <button id="tool-wave" type="button">波形定位</button>
+        <button id="tool-bookmarks" type="button">审片书签</button>
+        <button id="tool-cues" type="button">位置换算</button>
+        <button id="tool-copies" type="button">剪辑副本</button>
+        <button id="tool-levels" type="button">电平检查</button>
+        <button id="tool-release" type="button">出片审阅</button>
+        <button id="tool-monitor" type="button">试音</button>
+        <button id="tool-wav" type="button">检查 WAV</button>
+        <button id="tool-spectrum" type="button">监听频谱</button>
+        <button id="tool-timeline" type="button">发布状态表</button>
+      </nav>
+      <div class="columns">
+        <section id="consent" class="panel">
+          <h2>声部许可</h2>
+          <p class="section-note">许可时间取自原录音。没有许可的声音会从成片中移除。</p>
+          <form id="grant-form" class="entry">
+            <label>声部<select id="grant-track"></select></label>
+            <div class="numbers">
+              <label>开始（秒）<input id="grant-start" inputmode="decimal" required></label>
+              <label>结束（秒）<input id="grant-end" inputmode="decimal" required></label>
+            </div>
+            <button type="submit" class="primary">添加许可</button>
+          </form>
+          <div id="grants"></div>
+        </section>
+
+        <section id="source" class="panel">
+          <h2>原带审片</h2>
+          <p class="section-note">选择时间表上的一段，也可以手动输入原带起止时间。</p>
+          <div class="source-wave">
+            <canvas id="lanes" height="134" role="img" aria-label="按声部分行的录音波形。相同信息可在下方时间表查看。"></canvas>
+            <div class="axis"><span>0.000</span><span id="source-end"></span></div>
+          </div>
+          <form id="source-form" class="entry">
+            <div class="numbers">
+              <label>开始（秒）<input id="clip-start" inputmode="decimal" required></label>
+              <label>结束（秒）<input id="clip-end" inputmode="decimal" required></label>
+            </div>
+            <div class="buttons">
+              <button type="button" id="listen-original">试听原声</button>
+              <button type="button" id="listen-public">试听发布音</button>
+            </div>
+            <button type="submit" class="primary">加入成片</button>
+          </form>
+          <details open><summary>声部时间表</summary><ul id="regions" class="regions"></ul></details>
+        </section>
+
+        <section id="edit" class="panel edit">
+          <h2>成片</h2>
+          <p id="coverage" class="section-note"></p>
+          <ol id="cuts" class="cuts"></ol>
+          <div class="source-wave">
+            <canvas id="output-wave" height="74" role="img" aria-label="发布音轨波形"></canvas>
+          </div>
+          <div class="buttons">
+            <button type="button" id="play-cut">试听成片</button>
+            <button type="button" id="save-wav" class="primary">下载发布 WAV</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="workshop" class="ft-workshop"></dialog>
+
+  <footer class="transport" aria-label="播放控制">
+    <div class="transport-inner">
+      <div><p id="status" role="status">等待试听</p><p id="position">原带 · —</p></div>
+      <button id="stop" type="button" disabled>停止</button>
+    </div>
+  </footer>
+</body>
+</html>
